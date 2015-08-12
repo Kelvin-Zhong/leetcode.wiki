@@ -1,7 +1,9 @@
-## Reverse Linked List
-###recursive
+### Reverse Linked List
+####recursive
+
+####iterative
 ```cpp
-ListNode* reverseList(ListNode* head) {
+    ListNode* reverseList(ListNode* head) {
         ListNode * pre = NULL;
         while (head != NULL) {
             ListNode * tmp = head->next;
@@ -12,4 +14,3 @@ ListNode* reverseList(ListNode* head) {
         return pre;
     }
 ```
-###iterative
