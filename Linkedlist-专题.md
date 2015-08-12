@@ -1,6 +1,6 @@
 #### Reverse Linked List
 #####recursive
-···cpp
+```cpp
     ListNode* reverseList(ListNode* head) {
         if (head == NULL || head->next == NULL) 
             return head;
