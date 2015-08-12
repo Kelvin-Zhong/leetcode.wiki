@@ -1,7 +1,7 @@
 ### Reverse Linked List
-####recursive
+#####recursive
 
-####iterative
+#####iterative
 ```cpp
     ListNode* reverseList(ListNode* head) {
         ListNode * pre = NULL;
