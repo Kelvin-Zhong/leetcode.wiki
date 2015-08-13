@@ -26,4 +26,36 @@
         return pre;
     }
 ```
-####
+#### Palindrome Linked List
+经典的题目, 关键在于reverse 后半部分
+然后注意中间的取点是(length + 1) / 2，判断条件要start1/2都要
+```cpp
+    bool isPalindrome(ListNode* head) {
+        if (head == NULL)
+            return true;
+        int length = 0;
+        ListNode * node = head;
+        while (node != NULL) {
+            node = node->next;
+            length ++;
+        }
+        
+        node = head;
+        int n = (length + 1)/ 2;
+        for (int i = 0; i < n; i ++) {
+            node = node->next;
+        }
+
+        ListNode * start2 = reverseListNode(node);
+        ListNode * start1 = head;
+        
+        while (start1 != NULL && start2 != NULL) {
+            if (start1->val != start2->val) {
+                return false;
+            }
+            start1 = start1->next;
+            start2 = start2->next;
+        } 
+        return true;
+    }
+```
