@@ -3,7 +3,7 @@
 #### Two Sum
 ##### hash map 做法：
 ````cpp
-vector<int> twoSum(vector<int>& nums, int target) {
+    vector<int> twoSum(vector<int>& nums, int target) {
         unordered_map<int, int> table;
         vector<int> ret;
         for (int i = 0; i < nums.size(); i ++) {
@@ -15,5 +15,6 @@ vector<int> twoSum(vector<int>& nums, int target) {
             table[nums[i]] = i;
         }
         return ret;
-````
     }
+````
+    
