@@ -1,11 +1,11 @@
 #### 未完成
-1 Remove Duplicates from Sorted List II
-2 Linked List Cycle II
-3 Reorder List
-4 Reverse Linked List II
-5 Partition List
-6 Copy List with Random Pointer
-7 Reverse Nodes in k-Group
+1. Remove Duplicates from Sorted List II
+2. Linked List Cycle II
+3. Reorder List
+4. Reverse Linked List II
+5. Partition List
+6. Copy List with Random Pointer
+7. Reverse Nodes in k-Group
 
 #### Reverse Linked List
 #####recursive
