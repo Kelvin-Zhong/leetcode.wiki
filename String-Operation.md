@@ -1,4 +1,6 @@
 #### 未完成
 
 #### Add Binary
-#####这题就不放code了， 主要是要注意string是从反方向开始的算pos得。
+注意string是从反方向开始的算pos得。
+#### lengthOfLastWord
+注意从反方向来算两个指针，不要从正方向，会简单很多
