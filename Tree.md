@@ -74,3 +74,24 @@
         connect(root->right);
     }
 ```
+
+#### Max Path Sum
+这题算是一个代码简洁的难题，很经典
+```cpp
+    int rec(TreeNode * root, int &ret) {
+        if (root == NULL)
+            return 0;
+        int left = rec(root->left, ret);
+        int right = rec(root->right, ret);
+        ret = max(ret, left + root->val + right);
+        ret = max(ret, left + root->val);
+        ret = max(ret, right + root->val);
+        ret = max(ret, root->val);
+        return max(left + root->val, max(root->val, right + root->val));
+    }
+    int maxPathSum(TreeNode* root) {
+        int ret = INT_MIN;
+        rec(root, ret);
+        return ret;
+    }
+```
