@@ -58,7 +58,7 @@
     }
 ```
 
-#### Populating Next Right Pointers in Each Node --complete tree
+#### Populating Next Right Pointers in Each Node --complete tree  1和2 是否完全树， 回看！！！
 注意：这个只适用于完全🌲的情况
 关键在于总结出来只有两种情况，而且这两种情况都是只和当前层和下一层有关
 可以看到都是``` root->left->next 和 root->right->next```的赋值
