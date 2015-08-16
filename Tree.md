@@ -60,7 +60,7 @@
 
 #### Populating Next Right Pointers in Each Node
 关键在于总结出来只有两种情况，而且这两种情况都是只和当前层和下一层有关
-可以看到都是```cpp root->left->next 和 root->right->next```的赋值
+可以看到都是``` root->left->next 和 root->right->next```的赋值
 ```cpp
     void connect(TreeLinkNode *root) {
         if (root == NULL)
