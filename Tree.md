@@ -20,3 +20,40 @@
         }
     }
 ```
+
+#### valid BST
+之所以这么复杂都是因为int overflow
+```cpp
+    bool rec(TreeNode * root, int left, int right, bool hasl, bool hasr) {
+        if (root == NULL)
+            return true;
+        bool l = true;
+        bool r = true;
+        if (!hasl && !hasr) {
+            l = rec(root->left, left, root->val, false, true);
+            r = rec(root->right, root->val, right, true, false);
+        } else if (hasl && !hasr) {
+            if (root->val <= left) {
+                return false;
+            }
+            l = rec(root->left, left, root->val, true, true);
+            r = rec(root->right, root->val, right, true, false);          
+        } else if (!hasl && hasr) {
+            if (root->val >= right) {
+                return false;
+            }
+            l = rec(root->left, left, root->val, false, true);
+            r = rec(root->right, root->val, right, true, true);
+        } else {
+            if (root->val <= left || root->val >= right)
+                return false;
+            l = rec(root->left, left, root->val, true, true);
+            r = rec(root->right, root->val, right, true, true);
+        }
+        return l && r;
+    }
+
+    bool isValidBST(TreeNode* root) {
+        return rec(root, INT_MIN, INT_MAX, false, false);
+    }
+```
