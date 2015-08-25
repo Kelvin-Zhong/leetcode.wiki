@@ -15,3 +15,43 @@
         return min(l, r) + 1;
     }
 ```
+
+#### Search Range Index
+```cpp
+    vector<int> searchRange(vector<int>& nums, int target) {
+        vector<int> ret;
+        ret.push_back(-1);
+        ret.push_back(-1);
+        
+        // search left range
+        int l = 0, r = nums.size() - 1;
+        while (l <= r) {
+            int mid = (l + r) / 2;
+            if (nums[mid] < target) {
+                l = mid + 1;
+            } else {
+                r = mid - 1;
+            }
+        }
+        int left = r + 1;
+        
+        // search right range
+        l = 0, r = nums.size() - 1;
+        while (l <= r) {
+            int mid = (l + r) / 2;
+            if (nums[mid] > target) {
+                r = mid - 1;
+            } else {
+                l = mid + 1;
+            }
+        }
+        int right = l - 1;
+        
+        if (left > right) {
+            return ret;
+        }
+        ret[0] = left;
+        ret[1] = right;
+        return ret;
+    }
+```
