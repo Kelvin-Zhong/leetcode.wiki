@@ -121,3 +121,33 @@
         return -1;
     }
 ```
+#### duplicate的情况
+这时候还是用nums[l], target, nums[mid]来判断才行
+```cpp
+    bool search(vector<int>& nums, int target) {
+        int l = 0, r = nums.size() - 1;
+        while (l <= r) {
+            int mid = (l + r) / 2;
+            if (nums[mid] == target) {
+                return true;
+            }
+            //这时候要和nums[l]判断
+            if (nums[mid] > nums[l]) {
+                if (nums[mid] < target || target < nums[l]) {
+                    l = mid + 1;
+                } else {
+                    r = mid - 1;
+                }
+            } else if (nums[mid] < nums[l]) {
+                if (nums[mid] > target || target >= nums[l]) {
+                    r = mid - 1;
+                } else {
+                    l = mid + 1;
+                }
+            } else {
+                l ++;
+            }
+        }
+        return false;
+    }
+```
