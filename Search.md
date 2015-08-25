@@ -1,5 +1,5 @@
 #### Search Insertion Position
-这题最重要在于 ```min(l, r) + 1```, 因为我用的条件是 l <= r ，因为 r = nums.size() - 1
+这题最重要在于 ```min(l, r) + 1```, 因为我用的条件是 ```l <= r``` ，因为 ```r = nums.size() - 1```
 ```cpp
     int searchInsert(vector<int>& nums, int target) {
         int l = 0, r = nums.size() - 1;
