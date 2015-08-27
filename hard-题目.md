@@ -58,3 +58,31 @@
         return step_cnt;
     }
 ```
+
+#### Merge interval
+注意a.start < b.start 不是a.start <= b.start
+```cpp
+bool cmp(Interval a, Interval b) {
+    return a.start < b.start;
+}
+class Solution {
+public:
+    vector<Interval> merge(vector<Interval>& intervals) {
+        sort(intervals.begin(),intervals.end(),cmp);
+        vector<Interval> ret;
+        if (intervals.size() == 0)
+            return ret;        
+        Interval newinterval = intervals[0];
+        for (int i = 1; i < intervals.size(); i ++) {
+            if (intervals[i].start > newinterval.end) {
+                ret.push_back(newinterval);
+                newinterval = intervals[i];
+            } else {
+                newinterval.end = max(newinterval.end, intervals[i].end);
+            }
+        }
+        ret.push_back(newinterval);
+        return ret;
+    }
+};
+```
