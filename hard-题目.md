@@ -31,3 +31,30 @@
                     findKth(nums1, 0, nums2, 0, total / 2 + 1)) / 2;
     }
 ```
+
+#### jump II
+曾经的难题
+```cpp
+    int jump(vector<int>& nums) {
+        int cur_pos = 0;
+        int step_cnt = 0;
+        while (cur_pos < nums.size() - 1) {
+            if (nums[cur_pos] == 0)
+                return -1;
+            int next_pos = 0;
+            if (cur_pos + nums[cur_pos] >= nums.size() - 1) {
+                return step_cnt + 1;
+            }
+            int t_max = 0;
+            for (int i = 1; i <= nums[cur_pos]; i ++) {
+                if (t_max < i + nums[cur_pos + i]) {
+                    next_pos = cur_pos + i;
+                    t_max = i + nums[cur_pos + i];
+                }
+            }
+            cur_pos = next_pos;
+            step_cnt ++;
+        }
+        return step_cnt;
+    }
+```
