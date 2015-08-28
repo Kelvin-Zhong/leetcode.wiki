@@ -106,3 +106,23 @@ public:
         return ret;
     }
 ```
+
+#### First Missing positive number
+这题注意for里面的条件
+```cpp
+    int firstMissingPositive(vector<int>& nums) {
+        for (int i = 0; i < nums.size(); i ++) {
+            if (nums[i] != i + 1 && nums[i] - 1 < nums.size() && nums[i] - 1 >= 0 && nums[nums[i] - 1] != nums[i]) {
+                int tmp = nums[nums[i] - 1];
+                nums[nums[i] - 1] = nums[i];
+                nums[i] = tmp;
+                i --;
+            }
+        }
+        for (int i = 0; i < nums.size(); i ++) {
+            if (nums[i] != i + 1)
+                return i + 1;
+        }
+        return nums.size() + 1;
+    }
+```
