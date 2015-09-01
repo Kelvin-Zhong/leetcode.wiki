@@ -126,3 +126,43 @@ public:
         return nums.size() + 1;
     }
 ```
+
+#### Text Justification
+这一题还需要继续思考
+```cpp
+    vector<string> fullJustify(vector<string>& words, int maxWidth) {
+        vector<string> ans;
+        int begin = 0;
+        while (begin < words.size()) {
+            int last = begin;
+            int linesize = words[begin++].size();
+            
+            // calculate the numbers of words fited in this line
+            while (begin < words.size() && linesize + 1 + words[begin].size() <= maxWidth) {
+                linesize += 1 + words[begin].size();
+                begin ++;
+            }
+            
+            // calculate the spaces and extra space needed.
+            int spaces = 1, extra = 0;
+            if (begin < words.size() && begin != last + 1) {
+                // number of spaces for every word
+                spaces = (maxWidth - linesize) / (begin - last - 1) + 1;
+                // first "extra" words have extra 1 space
+                extra = (maxWidth - linesize) % (begin - last - 1);
+            }
+            
+            ans.push_back(words[last ++]);
+            while (extra --) {
+                ans.back().append(spaces + 1, ' ');
+                ans.back().append(words[last ++]);
+            }
+            while (last < begin) {
+                ans.back().append(spaces, ' ');
+                ans.back().append(words[last ++]);
+            }
+            ans.back().append(maxWidth - ans.back().size(), ' ');
+        }
+        return ans;
+    }
+```
